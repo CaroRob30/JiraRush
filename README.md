@@ -1,29 +1,19 @@
-## [REST API](http://localhost:8080/doc)
+# JiraRush
 
-## Concept:
+Proyecto académico de CodeGym para explorar el backend de un gestor de incidencias. El dominio incluye proyectos, tareas, sprints y reportes. La estructura del repositorio permite seguir cómo se conectan los controladores, la lógica de aplicación y la persistencia.
 
-- Spring Modulith
-    - [Introduction to Spring Modulith](https://www.baeldung.com/spring-modulith)
-    - [Introducing Spring Modulith](https://spring.io/blog/2022/10/21/introducing-spring-modulith)
-    - [Spring Modulith - Reference documentation](https://docs.spring.io/spring-modulith/docs/current-SNAPSHOT/reference/html/)
+## Qué encontrarás
 
-```
-  url: jdbc:postgresql://localhost:5432/jira
-  username: jira
-  password: CodeGymJira
-```
+| Área | Implementación |
+| --- | --- |
+| Backend | Java 17, Spring Boot y Spring MVC. |
+| Persistencia | Spring Data JPA, PostgreSQL y Liquibase. |
+| Seguridad | Spring Security y cliente OAuth 2.0. |
+| Interfaz y documentación de API | Thymeleaf y OpenAPI. |
+| Pruebas | Spring Boot Test y Spring Security Test. |
 
-- There are two tables, which do not have foreign keys
-    - _Reference_ - directory. Make the link using _code_ (using id is not allowed, as id is tied to the environment-specific base)
-    - _UserBelong_ - link users with type (owner, lead, ...) to object (task, project, sprint, ...). FK will be checked manually
+## Desarrollo local
 
-## Analogues
+El [`pom.xml`](pom.xml) contiene las dependencias y la configuración de Maven. Para una ejecución local, prepara PostgreSQL y configura valores propios del entorno de desarrollo. Con la aplicación en ejecución, la documentación de la API está disponible en [`/doc`](http://localhost:8080/doc).
 
-- https://java-source.net/open-source/issue-trackers
-
-## Testing
-
-- https://www.youtube.com/watch?v=aEW8ZH6wj2o
-
-List of completed tasks:
-...
+Las entidades de referencia usan códigos estables para evitar depender de identificadores que cambian entre bases. Las asociaciones de usuario con proyectos, tareas o sprints se representan mediante `UserBelong`.
