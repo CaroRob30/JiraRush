@@ -1,19 +1,9 @@
 # JiraRush
 
-Proyecto académico de CodeGym para explorar el backend de un gestor de incidencias. El dominio incluye proyectos, tareas, sprints y reportes. La estructura del repositorio permite seguir cómo se conectan los controladores, la lógica de aplicación y la persistencia.
+Proyecto académico de CodeGym sobre el backend de un gestor de incidencias. El dominio incluye proyectos, tareas, sprints y reportes. Las asociaciones de usuarios con los elementos del proyecto se representan mediante `UserBelong`.
 
-## Qué encontrarás
+Usa Java 17, Spring Boot y Spring MVC. Spring Data JPA guarda los registros en PostgreSQL y Liquibase aplica los cambios de esquema. El [POM](pom.xml) declara Spring Security, el cliente OAuth 2.0, Thymeleaf, OpenAPI y las dependencias de prueba de Spring.
 
-| Área | Implementación |
-| --- | --- |
-| Backend | Java 17, Spring Boot y Spring MVC. |
-| Persistencia | Spring Data JPA, PostgreSQL y Liquibase. |
-| Seguridad | Spring Security y cliente OAuth 2.0. |
-| Interfaz y documentación de API | Thymeleaf y OpenAPI. |
-| Pruebas | Spring Boot Test y Spring Security Test. |
+## Ejecución local
 
-## Desarrollo local
-
-El [`pom.xml`](pom.xml) contiene las dependencias y la configuración de Maven. Para una ejecución local, prepara PostgreSQL y configura valores propios del entorno de desarrollo. Con la aplicación en ejecución, la documentación de la API está disponible en [`/doc`](http://localhost:8080/doc).
-
-Las entidades de referencia usan códigos estables para evitar depender de identificadores que cambian entre bases. Las asociaciones de usuario con proyectos, tareas o sprints se representan mediante `UserBelong`.
+Prepara una base PostgreSQL local y configura tus propias variables antes de iniciar el servicio. Con la aplicación en marcha, la documentación OpenAPI se consulta en la ruta local `/doc`.
